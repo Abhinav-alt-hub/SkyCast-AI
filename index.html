@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SkyCast AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="dynamic-bg" class="dynamic-bg gradient-day"></div>
+    <div id="pull-indicator" class="pull-indicator">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+    </div>
+    
+    <div id="app" class="app-container">
+        
+        <header class="glass-header">
+            <div class="location-container" id="search-trigger">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.243-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                <h1 id="location-name">Detecting...</h1>
+            </div>
+            <div class="header-controls">
+                <button id="theme-toggle" class="icon-btn theme-btn" aria-label="Toggle Theme">
+                    <svg id="theme-icon" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                </button>
+                <div class="unit-toggle" id="unit-toggle">
+                    <span class="unit active" id="unit-c">°C</span>
+                    <span class="unit" id="unit-f">°F</span>
+                </div>
+            </div>
+        </header>
+
+        <main id="parallax-layer" class="parallax-layer">
+            <!-- Shimmer State -->
+            <div id="shimmer" class="shimmer-container active">
+                <div class="shimmer-box s-icon"></div>
+                <div class="shimmer-box s-temp"></div>
+                <div class="shimmer-box s-desc"></div>
+                <div class="shimmer-row">
+                    <div class="shimmer-box s-detail"></div>
+                    <div class="shimmer-box s-detail"></div>
+                </div>
+            </div>
+
+            <!-- Current Weather -->
+            <div id="current-weather" class="current-weather hidden">
+                <div id="weather-icon-container" class="weather-icon">
+                    <!-- SVG injected here -->
+                </div>
+                <div class="temperature">
+                    <span id="temp-value">--</span><span id="temp-unit">°</span>
+                </div>
+                <div id="weather-desc" class="description">--</div>
+                <div class="details-row">
+                    <div class="detail-item glass-panel">
+                        <span class="label">Feels Like</span>
+                        <span id="feels-like" class="value">--°</span>
+                    </div>
+                    <div class="detail-item glass-panel">
+                        <span class="label">Humidity</span>
+                        <span id="humidity" class="value">--%</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <section class="forecast-section">
+            <h2 class="section-title">5-Day Forecast</h2>
+            <div id="forecast-scroll" class="forecast-scroll">
+                <!-- Forecast items injected here -->
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Search Overlay -->
+    <div id="search-overlay" class="search-overlay hidden">
+        <div class="search-glass-panel">
+            <div class="search-header">
+                <input type="text" id="city-input" placeholder="Search city..." autocomplete="off">
+                <button id="close-search" class="icon-btn">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div id="search-results" class="search-results">
+                <!-- Search suggestions or messages -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
